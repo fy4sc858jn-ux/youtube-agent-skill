@@ -25,3 +25,7 @@ bash videos/oma-turbo/build.sh
 ```bash
 bash videos/oma-turbo/build.sh && bash videos/oma-silvester/build.sh
 ```
+
+## Обложки
+
+`videos/covers/`: обложки обеих серий, 1080×1920 и 1280×720. Перерисовать: `node videos/covers/covers.js`.
