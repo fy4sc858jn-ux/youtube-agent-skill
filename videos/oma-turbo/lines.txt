@@ -1,0 +1,12 @@
+a1|thorsten-low|1.12|Ahh! Heiligabend. Endlich Ruhe.|1.05
+a2|thorsten-low|1.12|Moment mal. Wo ist das Essen?|1
+g1|thorsten-low|1.75|Hallo!|1.1
+a3|thorsten-low|1.2|Was? Der Supermarkt schließt in fünf Minuten!|0.9
+a4|thorsten-low|1.15|Ich schaffe das!|1
+o1|kerstin-low|0.9|Aus dem Weg, Junge!|1
+a5|thorsten-low|1.15|War das eine Oma?|1
+o2|kerstin-low|0.9|Zu langsam! Frohe Weihnachten!|1.05
+a6|thorsten-low|1.1|Na gut. Dann eben du.|1.1
+g2|thorsten-low|1.75|Bitte nicht! Ich bin doch dein Freund!|1.05
+o3|kerstin-low|0.9|Komm, Junge. Ich habe Kartoffelsalat für alle!|1.05
+g3|thorsten-low|1.75|Puh! Glück gehabt.|1.1

@@ -1,1 +1,19 @@
 # youtube-agent-skill
+
+- `skills/`, `examples/`, `.claude-plugin/`: двенадцать навыков `yt-*` для Claude. Автор [pedrambuilds](https://github.com/pedrambuilds/youtube-agent-skill), лицензия MIT (см. `LICENSE`), копия без изменений.
+- `videos/oma-turbo/`: мультик «Oma-Turbo» (на немецком, 41 с, 1080×1920) и его исходники.
+
+## Установить навыки
+
+```bash
+mkdir -p ~/.claude/skills && cp -R skills/yt-* ~/.claude/skills/
+```
+
+## Собрать мультик заново
+
+```bash
+bash videos/oma-turbo/build.sh
+```
+
+Нужны Python 3, Node.js с Playwright, ffmpeg и шрифт Inter. Голоса (Piper, записи CC0) скачиваются при первом запуске.
+Реплики в `lines.txt`, рисунок и сцены в `toon.js`, звук и тайминг в `audio.py`.
