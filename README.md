@@ -17,3 +17,11 @@ bash videos/oma-turbo/build.sh
 
 Нужны Python 3, Node.js с Playwright, ffmpeg и шрифт Inter. Голоса (Piper, записи CC0) скачиваются при первом запуске.
 Реплики в `lines.txt`, рисунок и сцены в `toon.js`, звук и тайминг в `audio.py`.
+
+## Серия 2: Silvester
+
+`videos/oma-silvester/`: «Oma verschläft Silvester» (48 с), сценарий в `script.md`, сцены в `ep2.js`. Герои берутся из первой серии, поэтому сначала один раз запустите её сборку:
+
+```bash
+bash videos/oma-turbo/build.sh && bash videos/oma-silvester/build.sh
+```
