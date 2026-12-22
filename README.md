@@ -29,3 +29,7 @@ bash videos/oma-turbo/build.sh && bash videos/oma-silvester/build.sh
 ## Обложки
 
 `videos/covers/`: обложки обеих серий, 1080×1920 и 1280×720. Перерисовать: `node videos/covers/covers.js`.
+
+## Серия 3: Воскресенье
+
+`videos/oma-sonntag/`: «Ein Nagel am Sonntag» (24 с), сцены в `ep3.js`. Сборка: `bash videos/oma-sonntag/build.sh` (после сборки первой серии).

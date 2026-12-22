@@ -1,0 +1,5 @@
+const DUR=24;const{chromium}=require('playwright'),fs=require('fs');(async()=>{const[,,mode,k,n]=process.argv;const b=await chromium.launch(),p=await b.newPage();p.on('pageerror',e=>{console.log('ERR',e.message);process.exit(1)});await p.goto('file://'+__dirname+'/i.html');await p.evaluate(()=>document.fonts.load('900 80px Inter'));
+if(mode=='sheet'){const ts=process.argv.slice(3).map(Number);const d=await p.evaluate(ts=>{const o=document.createElement('canvas');o.width=5*360;o.height=Math.ceil(ts.length/5)*640;const q=o.getContext('2d');ts.forEach((t,i)=>{draw(t);q.drawImage(c,i%5*360,(i/5|0)*640,360,640)});return o.toDataURL('image/jpeg',.9)},ts);fs.writeFileSync('sheet.jpg',Buffer.from(d.split(',')[1],'base64'))}
+else if(mode=="cover"){const d=await p.evaluate(()=>{cover();return c.toDataURL("image/jpeg",.94)});fs.writeFileSync(process.argv[3],Buffer.from(d.split(",")[1],"base64"))}
+else{fs.mkdirSync('f',{recursive:true});for(let i=+k;i<DUR*30;i+=+n){const d=await p.evaluate(t=>{draw(t);return c.toDataURL('image/jpeg',.94)},i/30);fs.writeFileSync(`f/${String(i).padStart(5,'0')}.jpg`,Buffer.from(d.split(',')[1],'base64'))}}
+await b.close()})()

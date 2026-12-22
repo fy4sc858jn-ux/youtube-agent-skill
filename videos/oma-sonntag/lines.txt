@@ -1,0 +1,9 @@
+b1|thorsten-low|1.12|Nur ein kleiner Nagel.|1.05|-15
+g1|thorsten-low|1.7|Das hast du jetzt nicht gemacht!|1.05|-15
+o1|kerstin-low|0.9|Es ist Sonntag!|1|-13
+o1b|kerstin-low|0.78|Es ist Sonntag!|1.04|-15
+o1c|kerstin-low|1.15|Es ist Sonntag!|0.97|-15
+o2|kerstin-low|0.9|Hier spricht Oma! Hammer fallen lassen!|1|-13
+b2|thorsten-low|1.2|Es war nur ein Nagel!|1|-14
+g2|thorsten-low|1.7|Ich kenne diesen Mann nicht.|1.1|-15
+o3|kerstin-low|0.9|Guten Morgen! Jetzt darf ich!|1|-11
