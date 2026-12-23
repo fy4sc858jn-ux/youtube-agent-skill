@@ -33,3 +33,7 @@ bash videos/oma-turbo/build.sh && bash videos/oma-silvester/build.sh
 ## Серия 3: Воскресенье
 
 `videos/oma-sonntag/`: «Ein Nagel am Sonntag» (24 с), сцены в `ep3.js`. Сборка: `bash videos/oma-sonntag/build.sh` (после сборки первой серии).
+
+## Серия 4: Трактор
+
+`videos/oma-traktor/`: «Oma auf dem Traktor» (25 с), сцены в `ep4.js`. Сборка: `bash videos/oma-traktor/build.sh` (после сборки первой серии).
