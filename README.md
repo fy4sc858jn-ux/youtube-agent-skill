@@ -37,3 +37,5 @@ bash videos/oma-turbo/build.sh && bash videos/oma-silvester/build.sh
 ## Серия 4: Трактор
 
 `videos/oma-traktor/`: «Oma auf dem Traktor» (25 с), сцены в `ep4.js`. Сборка: `bash videos/oma-traktor/build.sh` (после сборки первой серии).
+
+`videos/oma-parken/`: «Oma parkt ein» (26 с), сцены в `ep5.js`. Сборка: `bash videos/oma-parken/build.sh` (после сборки первой серии).

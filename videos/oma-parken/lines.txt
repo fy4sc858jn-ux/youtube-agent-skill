@@ -1,0 +1,7 @@
+b1|thorsten-low|1.12|Das passt niemals!|1|-14
+g1|thorsten-low|1.7|Links! Nein, das andere Links!|1|-14
+o1|kerstin-low|0.9|Junge, geh mal zur Seite.|1.05|-14
+g2|thorsten-low|1.7|Zehn Punkte!|1.05|-14
+b2|thorsten-low|1.15|Oma! Wie hast du das gemacht?|1|-14
+o2|kerstin-low|0.9|Was? Ich wollte gar nicht parken.|1.1|-14
+g3|thorsten-low|1.7|Hier ist übrigens Parkverbot.|1.1|-14
