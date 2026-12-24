@@ -20,7 +20,7 @@ def rauch(im,fr):
         cx,cy=px*W,py*H
         if cx+R<0 or cx-R>W or cy-R>H: continue
         a,n=SP[i%10]; M=cv2.getRotationMatrix2D((N/2,N/2),i*47+u*(25 if i%2 else -25),2*R/N); M[:,2]+=(cx-N/2,cy-N/2)
-        op=(.62 if gr<.3 else .42)*min(1,u/.05)*np.exp(-u*1.5)
+        op=(.92 if gr<.3 else .66)*min(1,u/.05)*np.exp(-u*1.2)
         al=cv2.warpAffine(a,M,(W,H))*op; sh=gr+.22*cv2.warpAffine(n,M,(W,H))
         C=C*(1-al)+sh*al; A=A*(1-al)+al
     C,A=(cv2.resize(q,(im.shape[1],im.shape[0]),interpolation=cv2.INTER_CUBIC)[...,None] for q in(C,A)); return np.clip(im*(1-A)+C*np.array([.99,.985,.97],np.float32)*255,0,255)
