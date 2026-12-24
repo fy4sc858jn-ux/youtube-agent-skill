@@ -25,3 +25,6 @@ videos/rennen-3d/ft/
 videos/rennen-3d/trecker.py
 videos/rennen-3d/feld.py
 videos/rennen-3d/abgas.json
+videos/turbo-kugeln/venv/
+videos/turbo-kugeln/sim.npz
+videos/turbo-kugeln/probe*.jpg
