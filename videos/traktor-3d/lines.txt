@@ -1,0 +1,5 @@
+b1|thorsten-low|1.12|Tausend PS! Und ich stecke fest!|1|-14
+o1|kerstin-low|0.9|Brauchst du Hilfe, Junge?|1.05|-14
+b2|thorsten-low|1.12|Mit dem alten Ding? Niemals!|1|-14
+b3|thorsten-low|1.12|Wie viel PS hat der denn?|1|-14
+o2|kerstin-low|0.9|Achtzehn. Aber die sind fleißig.|1.1|-14

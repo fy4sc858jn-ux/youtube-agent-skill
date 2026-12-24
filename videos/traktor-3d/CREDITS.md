@@ -1,0 +1,3 @@
+- Sportwagen: "Car Concept", CC BY 4.0, Eric Chadwick / Darmstadt Graphics Group GmbH (Khronos glTF Sample Assets), nach einem CC0-Modell von Unity Fan. Geändert: Nummernschild, Reifen, Schlamm.
+- Traktor und Oma: selbst gebaut (`trecker.py`).
+- Poly Haven, CC0: Himmel spaichingen_hill; Modelle grass_medium_01, grass_medium_02, jacaranda_tree; Texturen brown_mud, brown_mud_03, leafy_grass.

@@ -1,0 +1,3 @@
+// Schreibt die Titel als transparente PNGs (24 Bilder/s) nach o/, oder die Vorschau einzelner Zeiten.
+const{chromium}=require('playwright'),fs=require('fs');(async()=>{const[,,k,n]=process.argv.map(Number);const b=await chromium.launch(),p=await b.newPage();p.on('pageerror',e=>{console.log('ERR',e.message);process.exit(1)});await p.goto('file://'+__dirname+'/i.html');await p.evaluate(()=>document.fonts.load('900 80px Inter'));fs.mkdirSync('o',{recursive:true});
+for(let i=k;i<480;i+=n){const d=await p.evaluate(t=>{draw(t);return c.toDataURL('image/png')},i/24);fs.writeFileSync(`o/${String(i).padStart(5,'0')}.png`,Buffer.from(d.split(',')[1],'base64'))}await b.close()})()
