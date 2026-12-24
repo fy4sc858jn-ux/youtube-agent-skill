@@ -28,3 +28,8 @@ videos/rennen-3d/abgas.json
 videos/turbo-kugeln/venv/
 videos/turbo-kugeln/sim.npz
 videos/turbo-kugeln/probe*.jpg
+videos/physik-kern/venv/
+videos/*/sim.npz
+videos/*/probe*.jpg
+videos/diesel-benzin/f/
+videos/sechs-gaenge/f/

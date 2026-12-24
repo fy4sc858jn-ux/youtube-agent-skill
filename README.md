@@ -49,3 +49,5 @@ bash videos/oma-turbo/build.sh && bash videos/oma-silvester/build.sh
 ## Physik-Shorts
 
 `videos/turbo-kugeln/`: «Jeder Treffer = mehr PS» (26 с, 60 к/с): шарики, турбина и взрыв при 3000. Физика в `sim.py`, картинка в `bild.py`, звук в `ton.py`. Сборка: `bash videos/turbo-kugeln/build.sh`.
+
+`videos/diesel-benzin/`: «Diesel oder Benzin?» (23,8 с): два цвета борются за круг. `videos/sechs-gaenge/`: «1 Kugel gegen 6 Gänge» (25,2 с): шарики пробивают шесть колец. Общий код в `videos/physik-kern/kern.py`. Сборка: `bash videos/physik-kern/build.sh diesel-benzin` (или `sechs-gaenge`).
