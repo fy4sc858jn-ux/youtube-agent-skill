@@ -42,4 +42,4 @@ bash videos/oma-turbo/build.sh && bash videos/oma-silvester/build.sh
 
 ## Реалистичные 3D-ролики
 
-`videos/rennen-3d/`: «1000 PS gegen Spielzeugauto» (18 с), Blender Cycles. Сцена в `scene.py`, монтаж в `zusammen.py`, сборка: `videos/rennen-3d/build.sh`. Авторы моделей: `CREDITS.md` (указать в описании видео).
+`videos/rennen-3d/`: «1000 PS gegen Spielzeugauto» (18 с), Blender Cycles. Сцена в `scene2.py` и `strasse.py`, дым в `rauch.py`, монтаж в `zusammen.py`, сборка: `videos/rennen-3d/build.sh`. Авторы моделей: `CREDITS.md` (указать в описании видео).
