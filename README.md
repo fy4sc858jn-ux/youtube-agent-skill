@@ -39,3 +39,7 @@ bash videos/oma-turbo/build.sh && bash videos/oma-silvester/build.sh
 `videos/oma-traktor/`: «Oma auf dem Traktor» (25 с), сцены в `ep4.js`. Сборка: `bash videos/oma-traktor/build.sh` (после сборки первой серии).
 
 `videos/oma-parken/`: «Oma parkt ein» (26 с), сцены в `ep5.js`. Сборка: `bash videos/oma-parken/build.sh` (после сборки первой серии).
+
+## Реалистичные 3D-ролики
+
+`videos/rennen-3d/`: «1000 PS gegen Spielzeugauto» (18 с), Blender Cycles. Сцена в `scene.py`, монтаж в `zusammen.py`, сборка: `videos/rennen-3d/build.sh`. Авторы моделей: `CREDITS.md` (указать в описании видео).
