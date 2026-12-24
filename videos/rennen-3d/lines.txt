@@ -1,0 +1,4 @@
+b1|thorsten-low|1.12|Gegen das Ding soll ich fahren?|1|-14
+o1|kerstin-low|0.9|Unterschätz ihn nicht, Junge.|1.05|-14
+b2|thorsten-low|1.12|Was hat der für einen Motor?|1|-14
+o2|kerstin-low|0.9|Nur neue Batterien.|1.1|-14

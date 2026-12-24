@@ -12,3 +12,8 @@ videos/*/l/
 videos/*/env.js
 videos/*/*.wav
 videos/*/sheet.jpg
+videos/rennen-3d/models/
+videos/rennen-3d/venv/
+videos/rennen-3d/fr/
+videos/rennen-3d/o/
+__pycache__/
