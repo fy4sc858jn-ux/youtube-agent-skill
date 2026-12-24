@@ -1,6 +1,7 @@
 # Fehlende Zwischenbilder per Bewegungsanalyse ergaenzen, Titel darueberlegen -> f/
 import cv2, numpy as np, os, sys, math
 FR=sys.argv[1]; CUT=[0,2.9,5.6,8.2,10.2,12.9,14.6,18]; st=[math.ceil(c*24-1e-6) for c in CUT]; os.makedirs('f',exist_ok=True)
+from rauch import rauch
 only=[int(x) for x in sys.argv[2:]]
 rd=lambda i: cv2.imread(f'{FR}/{i:05d}.jpg')
 dis=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
@@ -21,5 +22,5 @@ for s in range(7):
         im=rd(i)
         if im is None: im=mid(rd(i-1),rd(i+1))
         im=cv2.resize(im,(1080,1920),interpolation=cv2.INTER_LANCZOS4); im=np.clip(cv2.addWeighted(im,1.35,cv2.GaussianBlur(im,(0,0),1.6),-.35,0),0,255)
-        im=film(im,i)
+        im=rauch(im,i); im=film(im,i)
         o=cv2.imread(f'o/{i:05d}.png',cv2.IMREAD_UNCHANGED); a=o[...,3:]/255.; cv2.imwrite(f'f/{i:05d}.jpg',(im*(1-a)+o[...,:3]*a).astype(np.uint8),[cv2.IMWRITE_JPEG_QUALITY,95])
