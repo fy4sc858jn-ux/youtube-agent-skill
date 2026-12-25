@@ -1,0 +1,13 @@
+{
+  "enabledPlugins": {
+    "youtube-agent@youtube-agent-skill": true
+  },
+  "extraKnownMarketplaces": {
+    "youtube-agent-skill": {
+      "source": {
+        "source": "github",
+        "repo": "fy4sc858jn-ux/youtube-agent-skill"
+      }
+    }
+  }
+}
