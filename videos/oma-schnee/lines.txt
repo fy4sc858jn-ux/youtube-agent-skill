@@ -1,0 +1,4 @@
+b1|thorsten-low|1.12|Tausend PS! Und ich komm den Berg nicht hoch!|1|-14
+o1|kerstin-low|0.9|Na, Junge? Rutschig heute?|1.05|-14
+b2|thorsten-low|1.12|Oma! Wie machst du das?|1|-14
+o2|kerstin-low|0.9|Schneeketten. Am Rollator.|1.1|-14
