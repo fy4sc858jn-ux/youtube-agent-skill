@@ -55,3 +55,5 @@ bash videos/oma-turbo/build.sh && bash videos/oma-silvester/build.sh
 `videos/quad-turbo/`: новая версия turbo-kugeln (26,4 с): одна турбина, потом Bi-Turbo и Quad-Turbo, лимит 5000. Сборка: `bash videos/physik-kern/build.sh quad-turbo`.
 
 `videos/kolben/`: «Wie lange hält der Zylinder?» (26 с): поршень давит стеклянные шарики в гильзе, каждый ход ×2, на 2048 цилиндр лопается. Сборка: `bash videos/physik-kern/build.sh kolben`.
+
+`videos/kolben-3d/`: «Kann der Kolben ALLES zerdrücken?» (24 с): реалистичный 3D-ролик, поршень давит гнома, лёд, резиновую утку и алмаз, на алмазе мотор взрывается. Сборка: `bash videos/kolben-3d/build.sh`.
