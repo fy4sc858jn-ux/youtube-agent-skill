@@ -55,3 +55,13 @@ bash videos/oma-turbo/build.sh && bash videos/oma-silvester/build.sh
 `videos/quad-turbo/`: новая версия turbo-kugeln (26,4 с): одна турбина, потом Bi-Turbo и Quad-Turbo, лимит 5000. Сборка: `bash videos/physik-kern/build.sh quad-turbo`.
 
 `videos/kolben/`: «Wie lange hält der Zylinder?» (26 с): поршень давит стеклянные шарики в гильзе, каждый ход ×2, на 2048 цилиндр лопается. Сборка: `bash videos/physik-kern/build.sh kolben`.
+
+## Ролики с Runway
+
+`videos/oma-schnee/`: «1000 PS vs. Oma im Schnee» (16 с), сценарий в `script.md`. Три клипа генерирует Runway (`clips.py`, тратит кредиты), голоса, звук и титры делаются локально. Черновик без Runway: `bash videos/oma-schnee/build.sh vorschau` (после сборки первой серии).
+
+Для клипов нужны проект и кредиты на [dev.runway.com](https://dev.runway.com/) и ключ в переменной `RUNWAYML_API_SECRET`:
+
+```bash
+cd videos/oma-schnee && python3 -m venv venv && venv/bin/pip install runwayml && venv/bin/python clips.py alle && bash build.sh
+```
