@@ -15,10 +15,10 @@ def bild(i):
     t=i/D.FPS; im=cv2.imread(f'{FR}/{i:05d}.jpg'); im=cv2.resize(im,(1080,1920),interpolation=cv2.INTER_LANCZOS4).astype(np.float32); im=np.clip(im*1.3-cv2.GaussianBlur(im,(0,0),1.5)*.3,0,255); im=film(im,i)
     k=max(j for j in range(D.K+1) if D.TK[j]<=t+1e-9); aus=max(0,1-max(0,t-D.ZUSAMMEN)/.3)
     if t>=D.ZUSAMMEN+.6: k=0; aus=1
-    s=f'{2**k:,}'.replace(',','.'); u=t-D.TK[k] if k else 9; zeile(im,s,230,GELB if k==D.K else WEISS,300,pop(u,.28),aus)
+    s=f'{2**k:,}'.replace(',','.'); u=t-D.TK[k] if k else 9; w=D.weich(min(1,max(0,(t-D.WELLE-D.WDAUER)/.35))) if t<D.ZUSAMMEN+.6 else 0; zeile(im,s,230,GELB if k==D.K else WEISS,300-125*w,pop(u,.28)*(1-.38*w),aus)
     zeile(im,'WARTE BIS 16.384 ...',84,GELB,480,1,1 if t<2.3 else fenster(t,0,2.5)); zeile(im,'WARTE BIS 16.384 ...',84,GELB,480,1,min(1,max(0,t-D.ZUSAMMEN-.6)/.1))
     a=D.TK[8]; zeile(im,'SIEHST DU ES SCHON?',84,WEISS,480,pop(t-a,.2),fenster(t,a,a+2.2)); a=D.TK[12]; zeile(im,'JETZT VIELLEICHT?',84,WEISS,480,pop(t-a,.2),fenster(t,a,D.TK[14]))
-    a=D.WELLE+D.WDAUER+.30; q=fenster(t,a,D.ZUSAMMEN); zeile(im,'SCHICK DAS DEM FREUND,',80,WEISS,1510,pop(t-a,.2),q); a+=.35; zeile(im,'DER GENAU SO AUTO FÄHRT!',88,GELB,1620,pop(t-a,.25),fenster(t,a,D.ZUSAMMEN))
+    a=D.WELLE+D.WDAUER+.30; q=fenster(t,a,D.ZUSAMMEN); zeile(im,'SCHICK DAS DEM FREUND,',80,WEISS,318,pop(t-a,.2),q); a+=.35; zeile(im,'DER GENAU SO AUTO FÄHRT!',88,GELB,425,pop(t-a,.25),fenster(t,a,D.ZUSAMMEN))
     return np.clip(im,0,255).astype(np.uint8)
 if __name__=='__main__':
     os.makedirs('f',exist_ok=True)
