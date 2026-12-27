@@ -56,11 +56,10 @@ bash videos/oma-turbo/build.sh && bash videos/oma-silvester/build.sh
 
 `videos/kolben/`: «Wie lange hält der Zylinder?» (26 с): поршень давит стеклянные шарики в гильзе, каждый ход ×2, на 2048 цилиндр лопается. Сборка: `bash videos/physik-kern/build.sh kolben`.
 
-<<<<<<< Updated upstream
 `videos/kolben-3d/`: «Kann der Kolben ALLES zerdrücken?» (24 с): реалистичный 3D-ролик, поршень давит гнома, лёд, резиновую утку и алмаз, на алмазе мотор взрывается. Сборка: `bash videos/kolben-3d/build.sh`.
 
 `videos/ente-16384/`: «Warte bis 16.384» (18 с): шарик удваивается до 16 384, и шарики складываются в картинку: утка в тёмных очках за рулём. Сборка: `bash videos/ente-16384/build.sh`.
-=======
+
 ## Клипы через Runway
 
 `videos/runway/klip.py`: короткий клип из текста или картинки через Runway API. Без `--start` только показывает цену, с `--start` тратит кредиты. Ключ хранится в переменной `RUNWAYML_API_SECRET`, не в репозитории.
@@ -69,4 +68,3 @@ bash videos/oma-turbo/build.sh && bash videos/oma-silvester/build.sh
 pip install -r videos/runway/requirements.txt
 python3 videos/runway/klip.py "Oma faehrt Traktor im Schnee" --start --aus oma.mp4
 ```
->>>>>>> Stashed changes
