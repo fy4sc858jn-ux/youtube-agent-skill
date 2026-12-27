@@ -55,3 +55,5 @@ bash videos/oma-turbo/build.sh && bash videos/oma-silvester/build.sh
 `videos/quad-turbo/`: новая версия turbo-kugeln (26,4 с): одна турбина, потом Bi-Turbo и Quad-Turbo, лимит 5000. Сборка: `bash videos/physik-kern/build.sh quad-turbo`.
 
 `videos/kolben/`: «Wie lange hält der Zylinder?» (26 с): поршень давит стеклянные шарики в гильзе, каждый ход ×2, на 2048 цилиндр лопается. Сборка: `bash videos/physik-kern/build.sh kolben`.
+
+`videos/neujahr-2027/`: «1 Ball vs 2026» (29 с, 60 к/с) для Mega Test Boom: удары играют «Auld Lang Syne», на 1 ❤️ время замирает, из шариков собирается «2027». Физика в `sim.py`, картинка в `bild.py`, звук в `ton.py`, начало с перемоткой и обложка в `film.py`, тексты для YouTube в `youtube.md`. Сборка: `bash videos/neujahr-2027/build.sh`.
