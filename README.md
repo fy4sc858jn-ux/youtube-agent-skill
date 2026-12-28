@@ -63,3 +63,5 @@ bash videos/oma-turbo/build.sh && bash videos/oma-silvester/build.sh
 `videos/ente-16384/`: «Warte bis 16.384» (18 с): шарик удваивается до 16 384, и шарики складываются в картинку: утка в тёмных очках за рулём. Сборка: `bash videos/ente-16384/build.sh`.
 
 `videos/schwarzes-loch/`: «DON'T FEED IT!» (22 с, 60 к/с) для Mega Test Boom: чёрная дыра съедает 1 шарик и выплёвывает 2, после 10 000 схлопывается, тишина и взрыв. Физика в `sim.py`, картинка, начало и обложка в `bild.py`, звук в `ton.py`, тексты для YouTube в `youtube.md`. Сборка: `bash videos/schwarzes-loch/build.sh`.
+
+`videos/boss-lacht/`: «HE LAUGHS = ×2» (25 с, 60 к/с) для Mega Test Boom: босс боится щекотки, каждый его смех удваивает шарики; на 1 ❤️ он плачет, после взрыва боссов становится двое. Физика в `sim.py`, лицо, картинка, начало и обложка в `bild.py`, голоса и звук в `ton.py`, тексты для YouTube в `youtube.md`. Сборка: `bash videos/boss-lacht/build.sh`.
