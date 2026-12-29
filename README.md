@@ -65,3 +65,5 @@ bash videos/oma-turbo/build.sh && bash videos/oma-silvester/build.sh
 `videos/schwarzes-loch/`: «DON'T FEED IT!» (22 с, 60 к/с) для Mega Test Boom: чёрная дыра съедает 1 шарик и выплёвывает 2, после 10 000 схлопывается, тишина и взрыв. Физика в `sim.py`, картинка, начало и обложка в `bild.py`, звук в `ton.py`, тексты для YouTube в `youtube.md`. Сборка: `bash videos/schwarzes-loch/build.sh`.
 
 `videos/boss-lacht/`: «HE LAUGHS = ×2» (25 с, 60 к/с) для Mega Test Boom: босс боится щекотки, каждый его смех удваивает шарики; на 1 ❤️ он плачет, после взрыва боссов становится двое. Физика в `sim.py`, лицо, картинка, начало и обложка в `bild.py`, голоса и звук в `ton.py`, тексты для YouTube в `youtube.md`. Сборка: `bash videos/boss-lacht/build.sh`.
+
+`videos/zahnrad/`: «1 Ball vs GEAR» (23 с, 60 к/с) для Mega Test Boom: внутри круга крутится шестерня, шарик между зубьями делится на 2; на 4096 её клинит, и круг лопается. Физика в `sim.py`, картинка, начало и обложка в `bild.py`, звук в `ton.py`, тексты для YouTube в `youtube.md`. Сборка: `bash videos/zahnrad/build.sh`.
