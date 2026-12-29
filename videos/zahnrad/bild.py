@@ -1,30 +1,32 @@
 # Bild + Schnitt: Aufhaenger (kurz vor dem Platzen, dann Rueckspulen auf 1 Kugel), Hauptteil, Titelbild
 from kern import *
-from sim import RW,RA,RI,ZN,HT,HB,LIM,KLEMM,NACH
+from sim import RW,RA,RI,JA,JI,ZN,HT,HB,IT,IB,LIM,KLEMM,NACH
 Z=np.load('sim.npz'); N,WI,RR,BI=(Z[k] for k in('N','W','R','B')); T1,TB=float(Z['T1']),float(Z['TB']); OFF=np.concatenate([[0],np.cumsum(N)]); PP,AA,CC,XX=Z['P'],Z['A'],Z['C'],Z['X']; FS=len(N); F=FS+int(NACH*FPS)
 STAND,SPUL=46,50; HK=STAND+SPUL; CV=12; GES=HK+F+CV
 PAL=np.array([(255,70,120),(40,205,255),(255,150,40),(70,235,140),(175,95,255),(255,225,70)],float)[:,::-1]; GOLD=np.array((50,205,255),float)
 KW=[_ for _ in np.random.default_rng(7).uniform(0,6.283,13)]
-def zahnform(w,k=0.):
-    """Umriss des Zahnrads, k: nach innen versetzt"""
-    q=[]
+def zahnform(w,k=0.,innen=False):
+    """Umriss des Zahnrads (aussen oder innen), k: ins Metall hinein versetzt"""
+    ra,ri,ht,hb,k2=(JI+k,JA+k,IT,IB,.0062) if innen else (RA-k,RI-k,HT,HB,.0033); q=[]
     for z in range(ZN):
         a=w+z*2*math.pi/ZN
-        for h,r in((-HB-k*.004,RI-k),(-HT+k*.0032,RA-k),(HT-k*.0032,RA-k),(HB+k*.004,RI-k)): q.append((math.cos(a+h)*r,math.sin(a+h)*r))
+        for h,r in((-hb+k*k2,ri),(-ht+k*k2,ra),(ht-k*k2,ra),(hb-k*k2,ri)): q.append((math.cos(a+h)*r,math.sin(a+h)*r))
     return np.array(q)
-S=290; _y,_x=np.mgrid[-S:S,-S:S].astype(np.float32); _r=np.sqrt(_x*_x+_y*_y); _a=np.arctan2(_y,_x)
-STAHL=(150+42*np.cos(2*_a+1.6)+22*np.cos(4*_a-.7)+np.interp(_r,np.arange(300),np.convolve(np.random.default_rng(1).normal(0,7,302),np.ones(3)/3,'valid')).astype(np.float32))[...,None]*np.array((1.06,1.0,.95),np.float32)
+S=324; _y,_x=np.mgrid[-S:S,-S:S].astype(np.float32); _r=np.sqrt(_x*_x+_y*_y); _a=np.arctan2(_y,_x)
+STAHL=(150+42*np.cos(2*_a+1.6)+22*np.cos(4*_a-.7)+np.interp(_r,np.arange(340),np.convolve(np.random.default_rng(1).normal(0,7,342),np.ones(3)/3,'valid')).astype(np.float32))[...,None]*np.array((1.06,1.0,.95),np.float32)
 def zahnrad(im,w,cx,cy,sc=1,heiss=0,al=1):
-    a=np.zeros((2*S,2*S,3),np.float32); m=np.zeros((2*S,2*S),np.uint8); q=lambda p,ox=0,oy=0:np.round((p+(S+ox,S+oy))*8).astype(np.int32); A=zahnform(w); B=zahnform(w,11); cv2.fillPoly(m,[q(A)],255,cv2.LINE_AA,3); a[:]=(70,64,62)
-    for i in range(len(A)):                              # Fase: jede Kante nach ihrer Lage zum Licht
-        j=(i+1)%len(A); e=A[j]-A[i]; nx,ny=e[1],-e[0]; h=(nx*-.55+ny*-.83)/(math.hypot(*e)+1e-6); c=118+112*h; cv2.fillPoly(a,[q(np.array([A[i],A[j],B[j],B[i]]))],(c*1.05,c,c*.96),cv2.LINE_AA,3)
-    b=np.zeros_like(m); cv2.fillPoly(b,[q(B)],255,cv2.LINE_AA,3); k=(b/255.)[...,None]; a=(a*(1-k)+STAHL*k).astype(np.float32).copy(order='C')
-    for R,c,d in((150,(70,66,64),5),(147,(225,222,216),2)): cv2.circle(a,(S*8,S*8),R*8,c,d,cv2.LINE_AA,3)
-    for i in range(5):
-        x,y=S+math.cos(w+i*1.2566)*102,S+math.sin(w+i*1.2566)*102; cv2.circle(a,(q8(x),q8(y)),q8(31),(34,20,26),-1,cv2.LINE_AA,3); cv2.ellipse(a,(q8(x),q8(y)),(q8(31),q8(31)),0,20,160,(235,232,226),3,cv2.LINE_AA,3); cv2.ellipse(a,(q8(x),q8(y)),(q8(31),q8(31)),0,200,340,(60,56,54),3,cv2.LINE_AA,3)
-    cv2.circle(a,(S*8,S*8),52*8,(92,88,86),-1,cv2.LINE_AA,3); cv2.circle(a,(S*8,S*8),46*8,(188,184,178),-1,cv2.LINE_AA,3); cv2.fillPoly(a,[q(np.array([(27*math.cos(w+i*math.pi/3),27*math.sin(w+i*math.pi/3)) for i in range(6)]))],(52,46,50),cv2.LINE_AA,3)
-    if heiss>0: h=np.clip((_r-120)/140,0,1)[...,None]*heiss; a=a*(1-h*.55)+np.array((30,85,255),np.float32)*h*.95
-    lege(im,np.concatenate([np.clip(a,0,255)[...,::-1],m[...,None].astype(np.float32)],2),cx,cy,sc,al)
+    a=np.zeros((2*S,2*S,3),np.float32); q=lambda p:np.round((p+S)*8).astype(np.int32); a[:]=(70,64,62); masken=[]
+    for k in(0,9):
+        m=np.zeros((2*S,2*S),np.uint8); l=np.zeros_like(m); cv2.fillPoly(m,[q(zahnform(w,k))],255,cv2.LINE_AA,3); cv2.fillPoly(l,[q(zahnform(w,k,True))],255,cv2.LINE_AA,3); masken.append((m.astype(np.float32)*(1-l/255.)).astype(np.float32))
+    for inn in(False,True):                              # Fase: jede Kante nach ihrer Lage zum Licht
+        A,B=zahnform(w,0,inn),zahnform(w,9,inn)
+        for i in range(len(A)):
+            j=(i+1)%len(A); e=A[j]-A[i]; nx,ny=(-e[1],e[0]) if inn else (e[1],-e[0]); c=118+112*(nx*-.55+ny*-.83)/(math.hypot(*e)+1e-6); cv2.fillPoly(a,[q(np.array([A[i],A[j],B[j],B[i]]))],(c*1.05,c,c*.96),cv2.LINE_AA,3)
+    k=(masken[1]/255.)[...,None]; a=(a*(1-k)+STAHL*k).astype(np.float32).copy(order='C')
+    for i in range(ZN):                                  # Schrauben auf dem Ring
+        x,y=S+math.cos(w+(i+.5)*2*math.pi/ZN)*216,S+math.sin(w+(i+.5)*2*math.pi/ZN)*216; o=(q8(x),q8(y)); cv2.circle(a,o,q8(9),(58,52,54),-1,cv2.LINE_AA,3); cv2.circle(a,o,q8(7),(196,192,186),-1,cv2.LINE_AA,3); cv2.circle(a,o,q8(3),(60,54,56),-1,cv2.LINE_AA,3)
+    if heiss>0: h=np.clip((np.abs(_r-216)-14)/70,0,1)[...,None]*heiss; a=a*(1-h*.55)+np.array((30,85,255),np.float32)*h*.95
+    lege(im,np.concatenate([np.clip(a,0,255)[...,::-1],masken[0][...,None]],2),cx,cy,sc,al)
 def ring(im,gl,cx,cy,druck,t,beule=0,riss=0,al=1):
     u=np.linspace(0,2*math.pi,220); R=RW+4+beule*(4*np.sin(5*u+t*31)+3*np.sin(9*u-t*47)+9); q=np.stack([cx+np.cos(u)*R,cy+np.sin(u)*R],1); c=mix(mix((255,190,120),(90,190,255),min(1,druck*2)),(60,60,255),max(0,druck*2-1)); c=tuple(x*al for x in c)
     cv2.polylines(gl,[np.round(q*4).astype(np.int32)],True,c,5,cv2.LINE_AA,3); cv2.polylines(im,[np.round(q*8).astype(np.int32)],True,mix(c,(255*al,)*3,.55),9,cv2.LINE_AA,3)
@@ -67,13 +69,14 @@ def ende(v):
     k=min(1,max(0,(v-2.0)/.35)); zahnrad(im,w,CX+rn.normal()*am,CY+rn.normal()*am,1+.55*math.exp(-v*2.2)*min(1,v*14),max(0,1-v*1.2))
     if k>0:
         ring(im,gl,CX,CY,0,v,0,0,k); x=min(1,max(0,(v-2.35)/1.0)); b=v-3.45      # eine Kugel ist uebrig
-        if b<0: y=-440+175*x*x; kugeln(im,gl,np.array([(0.,y)]),np.array([(0.,y-14*x)]),GOLD[None],np.array([9.]),25,CX,CY,k)
+        if b<0: y=-440+160*x*x; kugeln(im,gl,np.array([(0.,y)]),np.array([(0.,y-14*x)]),GOLD[None],np.array([9.]),25,CX,CY,k)
         else:
-            for g in(-1,1): xx=g*(20+330*b); yy=-262-270*b+330*b*b; kugeln(im,gl,np.array([(xx,yy)]),np.array([(xx-g*12,yy+4)]),(GOLD if g<0 else PAL[1])[None],np.array([b]),23)
-            if b<.22: funken(im,gl,CX,CY-240,b/.22,5,16)
+            y1=-RA-26-120*math.sin(min(1,b/1.1)*math.pi/2); y2=min(118,-JI+28+60*b+420*b*b)
+            for yy,c,g in((y1,GOLD,-1),(y2,PAL[1],1)): kugeln(im,gl,np.array([(g*14*b,yy)]),np.array([(g*14*b,yy-g*10)]),c[None],np.array([b]),23)
+            if b<.22: funken(im,gl,CX,CY-275,b/.22,5,16); funken(im,gl,CX,CY-JI,b/.22,6,12)
     glanz(im,gl)
     if am>.5: im=cv2.warpAffine(im,np.float32([[1.03,0,rn.normal()*am-16],[0,1.03,rn.normal()*am-27]]),(W,H),borderMode=cv2.BORDER_REFLECT)
-    scherben(im,RW,v,(120,150,255),4,30,1.3,12); scherben(im,RW,v,(255,255,255),8,22,1.0,6,1.5); welle(im,200,v,(120,200,255),1.3,235); welle(im,60,v-.2,(200,120,255),1.2,200); im+=255*math.exp(-v*5)
+    scherben(im,RW,v,(120,150,255),4,30,1.3,12); scherben(im,RW,v,(255,255,255),8,22,1.0,6,1.5); welle(im,310,v,(120,200,255),1.3,235); welle(im,60,v-.2,(200,120,255),1.2,200); im+=255*math.exp(-v*5)
     if v<1.8: text(im,'BOOM!',300,(255,205,60),540,CY,1+.6*max(0,1-v/.16),min(1,(1.8-v)/.25))
     if 2.3<v<3.45: text(im,'1 BALL LEFT…',140,(255,255,255),540,1560,1+.3*max(0,1-(v-2.3)/.14))
     if v>=3.45: text(im,'OH NO!',230,(255,75,60),540,1590,1+.5*max(0,1-(v-3.45)/.14)); text(im,'×2',200,(255,205,60),540,200,1+.5*max(0,1-(v-3.45)/.14))

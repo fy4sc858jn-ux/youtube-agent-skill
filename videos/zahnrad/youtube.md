@@ -7,7 +7,7 @@
 - 1 → 4,096 Balls In A Spinning Gear ⚙️💥 #shorts
 
 **Description:**
-Every ball that gets stuck between the teeth splits in 2 ⚙️
+This gear has teeth INSIDE and OUTSIDE ⚙️ Every ball that gets stuck splits in 2!
 1… 2… 4… 4,096… and then the gear JAMS 💥
 How many balls would you add? Comment 👇
 #satisfying #simulation #gear #physics

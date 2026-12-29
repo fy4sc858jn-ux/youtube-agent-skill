@@ -66,4 +66,4 @@ bash videos/oma-turbo/build.sh && bash videos/oma-silvester/build.sh
 
 `videos/boss-lacht/`: «HE LAUGHS = ×2» (25 с, 60 к/с) для Mega Test Boom: босс боится щекотки, каждый его смех удваивает шарики; на 1 ❤️ он плачет, после взрыва боссов становится двое. Физика в `sim.py`, лицо, картинка, начало и обложка в `bild.py`, голоса и звук в `ton.py`, тексты для YouTube в `youtube.md`. Сборка: `bash videos/boss-lacht/build.sh`.
 
-`videos/zahnrad/`: «1 Ball vs GEAR» (23 с, 60 к/с) для Mega Test Boom: внутри круга крутится шестерня, шарик между зубьями делится на 2; на 4096 её клинит, и круг лопается. Физика в `sim.py`, картинка, начало и обложка в `bild.py`, звук в `ton.py`, тексты для YouTube в `youtube.md`. Сборка: `bash videos/zahnrad/build.sh`.
+`videos/zahnrad/`: «1 Ball vs GEAR» (21 с, 60 к/с) для Mega Test Boom: внутри круга крутится полая шестерня с зубьями снаружи и внутри, шарик между зубьями делится на 2, одна половина пролетает на другую сторону; на 4096 её клинит, и круг лопается. Физика в `sim.py`, картинка, начало и обложка в `bild.py`, звук в `ton.py`, тексты для YouTube в `youtube.md`. Сборка: `bash videos/zahnrad/build.sh`.
