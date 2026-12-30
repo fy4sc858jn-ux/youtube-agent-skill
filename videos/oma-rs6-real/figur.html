@@ -1,0 +1,7 @@
+<!DOCTYPE html><meta charset=utf-8><canvas id=c width=1080 height=1920></canvas><script>const ENV={}</script><script src=../oma-turbo/toon.js></script><script>
+// Koepfe aus ../oma-turbo/toon.js als kleine Bilder fuer die Autofenster.
+function koepfe(){const mach=(w,h,f)=>{g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,1080,1920);T=1;f();const d=document.createElement('canvas');d.width=w;d.height=h;d.getContext('2d').drawImage(c,540-w/2,900-h/2,w,h,0,0,w,h);g.clearRect(0,0,1080,1920);return d};
+ const o={lx:.6};return{oma:mach(330,400,()=>{omaHead(540,940,{lx:.4});ln([[455,890],[520,912]],INK,12);ln([[560,912],[625,890]],INK,12)}),gurke:mach(330,400,()=>gurke(540,1060,1.25,{wide:1,mood:'o'})),junge:mach(330,400,()=>heroHead(540,940,{wide:1,mood:'o'})),
+ mann:mach(330,400,()=>{el(540,930,120,130,'#f2c39b');g.beginPath();g.ellipse(540,880,126,92,0,Math.PI,0);P('#4a3a35');eyes(540,930,46,28,{wide:1});el(540,970,20,16,'#e39a78',INK,7);mouth(540,1010,40,0,'o')}),
+ polizist:mach(330,400,()=>{el(540,930,120,130,'#f2c39b');eyes(540,930,46,28,{wide:1});el(540,970,20,16,'#e39a78',INK,7);mouth(540,1010,40,0,'o');g.beginPath();g.moveTo(410,870);g.quadraticCurveTo(540,700,670,870);g.closePath();P('#1c3f8f');rr(400,858,280,34,14,'#12285c');el(540,825,20,22,'#ffd23f')})}}
+document.fonts.load("900 80px Inter").then(()=>{window.K=koepfe()})</script>

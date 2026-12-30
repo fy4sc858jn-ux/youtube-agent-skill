@@ -1,0 +1,2 @@
+- `ferrari.glb`: "Ferrari 458 Italia" von vicent091036 (Sketchfab), CC BY 4.0, aus den Beispielen von three.js, hier nur entpackt (ohne Draco).
+- `asphalt_*.jpg`: Poly Haven, CC0.
