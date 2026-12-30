@@ -2,5 +2,5 @@ const{chromium}=require('playwright'),fs=require('fs');const FPS=30;(async()=>{c
 const speich=(f,d)=>fs.writeFileSync(f,Buffer.from(d.split(',')[1],'base64'));
 if(mode=='roh'||mode=='bogen'){console.log(await p.evaluate(()=>pruef));const ts=a.slice(1).map(Number);const t0=Date.now();const d=await p.evaluate(({ts,mode})=>{const o=document.createElement('canvas'),k=Math.min(7,ts.length);o.width=k*360;o.height=Math.ceil(ts.length/k)*640;const q=o.getContext('2d');ts.forEach((t,i)=>{let b;if(mode=='roh')b=F.welt(t,1);else{draw(t);b=c}q.drawImage(b,i%k*360,(i/k|0)*640,360,640)});return o.toDataURL('image/jpeg',.9)},{ts,mode});speich(a[0],d);console.log('ms/Bild',(Date.now()-t0)/ts.length|0)}
 else if(mode=='cover')speich(a[0],await p.evaluate(()=>{cover();return c.toDataURL('image/jpeg',.95)}));
-else{fs.mkdirSync('f',{recursive:true});const N=await p.evaluate(()=>Math.round(F.ENDE*30));for(let i=+a[0];i<N;i+=+a[1])speich(`f/${String(i).padStart(5,'0')}.jpg`,await p.evaluate(t=>{draw(t);return c.toDataURL('image/jpeg',.95)},i/FPS))}
+else{fs.mkdirSync('f',{recursive:true});const N=await p.evaluate(()=>Math.round(F.ENDE*30));for(let i=+a[0];i<(+a[2]||N);i+=+a[1])speich(`f/${String(i).padStart(5,'0')}.jpg`,await p.evaluate(t=>{draw(t);return c.toDataURL('image/jpeg',.95)},i/FPS))}
 await b.close()})()
