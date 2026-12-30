@@ -71,3 +71,5 @@ bash videos/oma-turbo/build.sh && bash videos/oma-silvester/build.sh
 `videos/smileys/`: «Pick Your Smiley» (21 с, 60 к/с) для Mega Test Boom: 5 смайликов сталкиваются, каждый удар ×2, на 2000 круг лопается, потом победитель. Физика в `sim.py`, смайлики, начало и обложка в `bild.py`, собственная музыка в `ton.py`, тексты для YouTube в `youtube.md`. Сборка: `bash videos/smileys/build.sh`.
 
 `videos/farbenkrieg/`: «Color War» (27 с, 60 к/с) для Mega Test Boom: шарики 4 цветов отбирают друг у друга поле, слабый цвет получает RAGE MODE, жёлтый поднимается с 6% до 100%. Физика в `sim.py`, картинка, начало и обложка в `bild.py`, собственная музыка в `ton.py`, тексты для YouTube в `youtube.md`. Сборка: `bash videos/farbenkrieg/build.sh`.
+
+`videos/oma-rs6/`: «Oma mit 300 km/h zur Tankstelle» (32 с, на немецком) для Oma Turbo: новогодняя ночь, бак пуст, бабушка на RS6 обгоняет всех на автобане. Машины и физика езды в 3D (three.js): `autos.js`, `film.js`; герои, надписи и обложка в `szenen.js`, звук в `audio.py`, тексты для YouTube в `youtube.md`. Сборка: `bash videos/oma-rs6/build.sh` (после сборки первой серии).
