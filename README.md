@@ -69,3 +69,5 @@ bash videos/oma-turbo/build.sh && bash videos/oma-silvester/build.sh
 `videos/zahnrad/`: «1 Ball vs GEAR» (21 с, 60 к/с) для Mega Test Boom: внутри круга крутится полая шестерня с зубьями снаружи и внутри, шарик между зубьями делится на 2, одна половина пролетает на другую сторону; на 4096 её клинит, и круг лопается. Физика в `sim.py`, картинка, начало и обложка в `bild.py`, звук в `ton.py`, тексты для YouTube в `youtube.md`. Сборка: `bash videos/zahnrad/build.sh`.
 
 `videos/smileys/`: «Pick Your Smiley» (21 с, 60 к/с) для Mega Test Boom: 5 смайликов сталкиваются, каждый удар ×2, на 2000 круг лопается, потом победитель. Физика в `sim.py`, смайлики, начало и обложка в `bild.py`, собственная музыка в `ton.py`, тексты для YouTube в `youtube.md`. Сборка: `bash videos/smileys/build.sh`.
+
+`videos/farbenkrieg/`: «Color War» (27 с, 60 к/с) для Mega Test Boom: шарики 4 цветов отбирают друг у друга поле, слабый цвет получает RAGE MODE, жёлтый поднимается с 6% до 100%. Физика в `sim.py`, картинка, начало и обложка в `bild.py`, собственная музыка в `ton.py`, тексты для YouTube в `youtube.md`. Сборка: `bash videos/farbenkrieg/build.sh`.
