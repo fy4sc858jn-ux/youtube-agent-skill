@@ -49,3 +49,10 @@ draw=function(t){T=t;ui();g.globalAlpha=1;g.filter='none';g.imageSmoothingQualit
  if(p>0){schatten(k[0],k[1],95*p);gurke(k[0],k[1]+hop(1),sg*p,{m:talk('g3','g5'),wide:sad||t>54,lx:.6,ly:-.1,mood:sad||t>54?'sad':0,up:hu&&t<54,closed:hu&&t<54,happy:1});schatten(o[0],o[1],130*p);oma(o[0],o[1]+hop(0),so*p,{flip:1,m:talk('o3','o4','o6'),lx:.5,closed:hu&&t<54,happy:1,wave:hu&&t<54});if(!hu)schein5(o[0]-205*so,o[1]-300*so+Math.sin(t*4)*6,so*1.05*p,-.12)}
  if(!n)chip(fmt(t),785,110,78,'#ff8a7a');else{if(e<.14){g.fillStyle=`rgba(255,255,255,${.8*(1-e/.14)})`;g.fillRect(0,0,W,H)}if(t<52)at(785,120,back(e/.2),0,()=>chip('0:00 Uhr',0,0,92,'#ffd23f'));else title('FROHES NEUES|JAHR 2027!',52,99,740,116)}
  g.translate(0,190);if(t<48.2)cap('o3','Geschafft! Einmal|für 5 EURO, bitte.',OMA);cap('g3','5 Euro?!|Dafür DREIHUNDERT?!',GRK);cap('o4','Frohes neues Jahr!',OMA);cap('g5','Und wie kommen|wir nach Hause?',GRK);cap('o6','Mit DREIHUNDERT!',OMA);ui()}
+
+// Titelbild: Front des RS6 (platte/titel.jpg = Shot "front", t=35), Oma lehnt aus dem Dach.
+async function cover(){await lade('ti','platte/titel.jpg');ui();T=1;g.imageSmoothingQuality='high';g.fillStyle='#05081c';g.fillRect(0,0,W,H);g.drawImage(BILD.ti,0,0,W,H);
+ g.save();g.beginPath();g.rect(0,0,W,DACH);g.clip();at(560,DACH+30,1.3,-.04,()=>{limb(-70,-20,-190,-90,-215,-230,'#b05cc9',50);el(-218,-250,32,32,'#ffdcc2');rr(-100,-60,200,160,60,'#b05cc9');omaHead(0,-160,{m:.75});ln([[-88,-212],[-22,-190]],INK,14);ln([[22,-190],[88,-212]],INK,14)});g.restore();
+ const G=g.createLinearGradient(0,0,0,620);G.addColorStop(0,'#05081cee');G.addColorStop(1,'#05081c00');g.fillStyle=G;g.fillRect(0,0,W,620);schwall(1,.5);
+ txt('OMA: 300 km/h!',540,190,114,'#ffd23f',INK,32);txt('NOCH 3 MINUTEN',540,325,100,'#fff',INK,28);at(540,1600,1,-.03,()=>{rr(-470,-115,940,230,50,'#e3303f','#fff',12);txt('TANK LEER! ⛽',0,8,122,'#fff',null)})}
+const DACH=860;

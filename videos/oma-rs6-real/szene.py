@@ -192,9 +192,11 @@ def strassenszene(art,bilder):
         elif art=='polizei':i=[k for k,v in enumerate(F.VERKEHR) if v[0]=='polizei'][0];sj=F.sv(i,t);A_=(*F.weg(sj-8.5,-2.1)[:2],1.15+z_(.012));B=(*F.weg(sj+7,1.3)[:2],1.15);f=40
         elif art=='front':A_=P(8.0-1.7*u,q-2.3+1.2*u,.62+z_(.016));B=P(-1.5,q-.05,1.0);f=34;ro=-F.an('roll',t)*.4
         else:A_=P(-8.6,F.an('q',t-.22)*.9,2.2+z_(.016));B=P(16,q*.85-.3,.95);f=33;ro=F.an('roll',t)*.4
+        if TITEL:A_=P(8.4,q-1.0,.72);B=P(0,q+.17,1.14);f=56;ro=0
         blick(cam,A_,B,f,b_,ro)
     licht('AREA',(0,1.6,.2),42 if art!='cockpit' else 0,(.75,.82,1),(2.4,1.2),(-.12,0,0),cam)
     if art=='cockpit':licht('AREA',(.55,0,1.36),3.0,(1,.78,.55),(.3,1.0),(0,math.radians(20),0),O['k']);licht('POINT',(.75,0,.80),.9,(1,.10,.06),(.1,),eltern=O['k']);licht('POINT',(-.9,.0,1.32),1.0,(.5,.6,1),(.1,),eltern=O['k'])
+    if TITEL:bpy.data.objects['oma'].hide_render=True   # auf dem Titelbild lehnt sie gezeichnet aus dem Dach
     return fw,O
 def tankstelle(art,bilder):
     himmel();bo=bodenstoff('hof',1,(.75,.75,.8),.25);o=objekt('hof',[(-140,-140,0),(140,-140,0),(140,140,0),(-140,140,0)],[(0,1,2,3)],bo);u=o.data.uv_layers.new(name='u')
@@ -242,6 +244,7 @@ def tankstelle(art,bilder):
     class Beide:
         def setz(s,t):f1.setz(t);f2.setz(t)
     return Beide(),O
+TITEL='titel=1' in sys.argv
 def main():
     a=sys.argv;art=a[1];aus=a[2];opt=dict(x.split('=') for x in a[3:] if '=' in x);pos=[int(x) for x in a[3:] if '=' not in x];t0=time.time()
     bpy.ops.wm.read_factory_settings(use_empty=True);S=bpy.context.scene;bpy.context.preferences.edit.keyframe_new_interpolation_type='LINEAR';S.render.fps=F.FPS
