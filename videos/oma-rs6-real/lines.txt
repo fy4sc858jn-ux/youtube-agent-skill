@@ -1,0 +1,14 @@
+g1|thorsten-low|1.7|Oma! Der Tank ist leer!|0.95|-14
+o1|kerstin-low|0.9|Und um Mitternacht wird der Sprit teurer!|0.95|-14
+o2|kerstin-low|0.9|Festhalten, Gurke!|0.95|-13
+g6|thorsten-low|1.7|Kartoffelsalat!|0.9|-13
+b1|thorsten-low|1.15|War das meine Oma?|0.95|-13
+p1|thorsten-low|0.93|Zentrale? Das war eine Oma!|0.95|-13
+g2|thorsten-low|1.7|Dreihundert!|1|-13
+g4|thorsten-low|1.7|Oma! Die Ausfahrt!|0.9|-13
+o5|kerstin-low|0.9|Ich weiß!|0.95|-13
+o3|kerstin-low|0.9|Geschafft! Einmal für fünf Euro, bitte.|1|-14
+g3|thorsten-low|1.7|Fünf Euro? Dafür dreihundert?|0.95|-14
+o4|kerstin-low|0.9|Frohes neues Jahr!|1|-13
+g5|thorsten-low|1.7|Und wie kommen wir nach Hause?|0.95|-14
+o6|kerstin-low|0.9|Mit dreihundert!|1|-13

@@ -1,0 +1,6 @@
+// node r.js bogen <datei> t1 t2 ... | cover <datei> | render k n
+const{chromium}=require('playwright'),fs=require('fs');(async()=>{const[,,mode,...a]=process.argv;const b=await chromium.launch({args:['--allow-file-access-from-files']});const p=await b.newPage();p.on('pageerror',e=>{console.log('ERR',e.message,(e.stack||'').slice(0,600));process.exit(1)});await p.goto('file://'+__dirname+'/ebene.html');await p.evaluate(()=>document.fonts.load('900 80px Inter'));const sp=(f,d)=>fs.writeFileSync(f,Buffer.from(d.split(',')[1],'base64'));
+if(mode=='bogen')sp(a[0],await p.evaluate(async ts=>{const o=document.createElement('canvas'),k=Math.min(6,ts.length);o.width=k*360;o.height=Math.ceil(ts.length/k)*640;const q=o.getContext('2d');for(let i=0;i<ts.length;i++){await bereit(ts[i]);draw(ts[i]);q.drawImage(c,i%k*360,(i/k|0)*640,360,640)}return o.toDataURL('image/jpeg',.9)},a.slice(1).map(Number)));
+else if(mode=='cover')sp(a[0],await p.evaluate(async()=>{await cover();return c.toDataURL('image/jpeg',.95)}));
+else{fs.mkdirSync('g',{recursive:true});const N=await p.evaluate(()=>D.N);for(let i=+a[0];i<N;i+=+a[1])sp(`g/${String(i).padStart(5,'0')}.jpg`,await p.evaluate(async i=>{const t=i/D.FPS;await bereit(t);draw(t);return c.toDataURL('image/jpeg',.95)},i))}
+await b.close()})().catch(e=>{console.log('ERR',e.message.slice(0,600));process.exit(1)})
