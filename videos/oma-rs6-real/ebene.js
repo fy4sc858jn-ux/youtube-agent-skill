@@ -40,7 +40,7 @@ draw=function(t){T=t;ui();g.globalAlpha=1;g.filter='none';g.imageSmoothingQualit
  if(a=='cockpit')return cockpit(t);
  if(a=='tanke'){rauch(t);leuchten(.35);rand();chip(fmt(t),540,1480,84,'#ff8a7a');if(t>41.5)title('QUIIIETSCH!',41.5,43.3,1660,120,'#fff');return}
  if(a!='zapf'){leuchten();rand();if(a!='junge'&&a!='polizei')schwall(t,Math.min(.45,(v-170)/300));
-  if(a=='vorbei'){title('31.12. – 23:57 Uhr',-1,3.2,150,82,'#fff');title('OMA HAT ES|EILIG!',0,3.2,300,150)}
+  if(a=='vorbei'){title('31.12. – 23:57 Uhr',-1,3.2,150,82,'#fff');title('OMA HAT ES|EILIG!',-.4,3.2,300,150)}
   else{if(a!='junge'&&a!='polizei')tacho(v,t);chip(fmt(t),540,a=='junge'||a=='polizei'?200:455,58,t>=27.5?'#ff8a7a':'#fff')}
   cap('o2','FESTHALTEN, Gurke!',OMA);cap('g6','KARTOFFELSALAT!',GRK);cap('b1','War das MEINE Oma?!');cap('p1','Zentrale? Das war|eine OMA!');if(a=='front'&&t>=33.4)title('300!!!',33.4,35.5,1440,250,'#ff5a3a');cap('g4','Oma! Die AUSFAHRT!',GRK);cap('o5','ICH WEISS!',OMA);return}
  // Zapfsaeule
